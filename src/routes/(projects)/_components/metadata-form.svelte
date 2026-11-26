@@ -218,9 +218,9 @@
     <section class="flex min-h-0 flex-col gap-3">
       <h2 class="text-sm font-semibold">{m.metadata_basic_section()}</h2>
       <div class="flex flex-col gap-1.5">
-        <label for="metadata-identifier" class="text-sm font-medium"
-          >{m.metadata_identifier_label()}</label
-        >
+        <label for="metadata-identifier" class="text-sm font-medium">
+          {m.metadata_identifier_label()}
+        </label>
         <Input id="metadata-identifier" value={metadata.identifier} readonly disabled />
       </div>
       <div class="flex flex-col gap-1.5">
@@ -234,9 +234,9 @@
         />
       </div>
       <div class="flex flex-col gap-1.5">
-        <label for="metadata-alternative" class="text-sm font-medium"
-          >{m.metadata_alternative_label()}</label
-        >
+        <label for="metadata-alternative" class="text-sm font-medium">
+          {m.metadata_alternative_label()}
+        </label>
         <Input
           id="metadata-alternative"
           bind:value={alternative}
@@ -247,9 +247,9 @@
       </div>
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div class="flex flex-col gap-1.5">
-          <label for="metadata-creator" class="text-sm font-medium"
-            >{m.metadata_creator_label()}</label
-          >
+          <label for="metadata-creator" class="text-sm font-medium">
+            {m.metadata_creator_label()}
+          </label>
           <Input
             id="metadata-creator"
             bind:value={creator}
@@ -260,9 +260,9 @@
           />
         </div>
         <div class="flex flex-col gap-1.5">
-          <label for="metadata-contributor" class="text-sm font-medium"
-            >{m.metadata_contributor_label()}</label
-          >
+          <label for="metadata-contributor" class="text-sm font-medium">
+            {m.metadata_contributor_label()}
+          </label>
           <Input
             id="metadata-contributor"
             bind:value={contributor}
@@ -273,9 +273,9 @@
         </div>
       </div>
       <div class="flex flex-col gap-1.5">
-        <label for="metadata-language" class="text-sm font-medium"
-          >{m.metadata_language_label()}</label
-        >
+        <label for="metadata-language" class="text-sm font-medium">
+          {m.metadata_language_label()}
+        </label>
         {#if projectType === "novel"}
           <Input id="metadata-language" value="zh-CN" disabled />
         {:else}
@@ -295,9 +295,9 @@
       <h2 class="text-sm font-semibold">{m.metadata_publish_section()}</h2>
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div class="flex flex-col gap-1.5">
-          <label for="metadata-publisher" class="text-sm font-medium"
-            >{m.metadata_publisher_label()}</label
-          >
+          <label for="metadata-publisher" class="text-sm font-medium">
+            {m.metadata_publisher_label()}
+          </label>
           <Input
             id="metadata-publisher"
             bind:value={publisher}
@@ -307,9 +307,9 @@
           />
         </div>
         <div class="flex flex-col gap-1.5">
-          <label for="metadata-date" class="text-sm font-medium"
-            >{m.metadata_date_published_label()}</label
-          >
+          <label for="metadata-date" class="text-sm font-medium">
+            {m.metadata_date_published_label()}
+          </label>
           <div class="relative min-w-0 flex-1">
             <Popover.Root bind:open={pickerOpen}>
               <Popover.Trigger id="metadata-date" class="w-full">
@@ -361,9 +361,9 @@
       </div>
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div class="flex flex-col gap-1.5">
-          <label for="metadata-series" class="text-sm font-medium"
-            >{m.metadata_series_label()}</label
-          >
+          <label for="metadata-series" class="text-sm font-medium">
+            {m.metadata_series_label()}
+          </label>
           <Input
             id="metadata-series"
             bind:value={series}
@@ -373,9 +373,9 @@
           />
         </div>
         <div class="flex flex-col gap-1.5">
-          <label for="metadata-volume" class="text-sm font-medium"
-            >{m.metadata_volume_label()}</label
-          >
+          <label for="metadata-volume" class="text-sm font-medium">
+            {m.metadata_volume_label()}
+          </label>
           <Input
             id="metadata-volume"
             bind:value={volume}
@@ -406,9 +406,9 @@
         />
       </div>
       <div class="flex flex-col gap-1.5">
-        <label for="metadata-subjects" class="text-sm font-medium"
-          >{m.metadata_subjects_label()}</label
-        >
+        <label for="metadata-subjects" class="text-sm font-medium">
+          {m.metadata_subjects_label()}
+        </label>
         <Input
           id="metadata-subjects"
           bind:value={subjectsText}
@@ -422,9 +422,9 @@
   </div>
 
   <div class="flex min-h-0 flex-1 flex-col gap-1.5">
-    <label for="metadata-description" class="text-sm font-medium"
-      >{m.metadata_description_label()}</label
-    >
+    <label for="metadata-description" class="text-sm font-medium">
+      {m.metadata_description_label()}
+    </label>
     <Textarea
       id="metadata-description"
       bind:value={description}

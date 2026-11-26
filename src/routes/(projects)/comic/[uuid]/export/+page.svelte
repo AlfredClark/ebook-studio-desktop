@@ -679,8 +679,9 @@
             </div>
             <div class="flex flex-wrap items-center gap-2 py-2">
               {#if pdfPageSize === "fixed"}
-                <span class="shrink-0 text-sm font-medium">{m.comic_export_pdf_aspect_label()}</span
-                >
+                <span class="shrink-0 text-sm font-medium">
+                  {m.comic_export_pdf_aspect_label()}
+                </span>
                 <Select
                   type="single"
                   value={pdfAspectLock}
@@ -990,9 +991,9 @@
             </div>
             {#if isEpisodeBook}
               <div class="flex items-center gap-2 py-2">
-                <span class="shrink-0 text-sm font-medium"
-                  >{m.comic_build_volume_title_label()}</span
-                >
+                <span class="shrink-0 text-sm font-medium">
+                  {m.comic_build_volume_title_label()}
+                </span>
                 <Select
                   type="single"
                   value={volumeKind}

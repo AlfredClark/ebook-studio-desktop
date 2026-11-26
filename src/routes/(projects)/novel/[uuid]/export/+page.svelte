@@ -445,8 +445,9 @@
           <div class="ml-6 flex flex-col border-l border-border pl-4">
             {#if isVolumeBook}
               <div class="flex items-center gap-2 py-2">
-                <span class="shrink-0 text-sm font-medium">{m.export_txt_volume_title_label()}</span
-                >
+                <span class="shrink-0 text-sm font-medium">
+                  {m.export_txt_volume_title_label()}
+                </span>
                 <Select
                   type="single"
                   value={volumeKind}
@@ -546,9 +547,9 @@
             {/if}
             {#if isVolumeBook}
               <div class="flex items-center gap-x-4 py-2">
-                <span class="shrink-0 text-sm font-medium"
-                  >{m.export_txt_chapter_numbering_label()}</span
-                >
+                <span class="shrink-0 text-sm font-medium">
+                  {m.export_txt_chapter_numbering_label()}
+                </span>
                 <RadioGroup.Root
                   value={numbering}
                   onValueChange={handleNumberingChange}

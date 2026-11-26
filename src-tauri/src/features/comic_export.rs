@@ -475,7 +475,7 @@ pub fn export_in(
                 let rel = if grouped {
                     format!("{dir_name}/{file_name}")
                 } else {
-                    file_name.clone()
+                    file_name
                 };
                 if !seen_files.insert(rel.clone()) {
                     anyhow::bail!("duplicate page file name: {rel}");
@@ -504,10 +504,7 @@ pub fn export_in(
         .to_str()
         .context("export dir is not valid UTF-8")?
         .to_string();
-    let prefix = base
-        .as_ref()
-        .map(|_| format!("{stem}/"))
-        .unwrap_or_default();
+    let prefix = base.as_ref().map_or_default(|_| format!("{stem}/"));
     // 原画组前缀：与 EPUB / 封面并列，多选时自成 dest/<stem>/<stem>/ 一层；
     // 单选原画文件夹时即为 dest/<stem>/（压缩包单选不建目录，前缀仅用于清单）。
     let images_prefix = if layered {

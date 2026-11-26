@@ -514,8 +514,9 @@
             <span class="max-w-full min-w-0 truncate text-xs text-muted-foreground">
               {m.build_txt_preview_label()}: {volumePreview}
             </span>
-            <span class="shrink-0 text-xs text-muted-foreground">{m.build_txt_custom_legend()}</span
-            >
+            <span class="shrink-0 text-xs text-muted-foreground">
+              {m.build_txt_custom_legend()}
+            </span>
           {/if}
         </div>
       {/if}
