@@ -649,22 +649,14 @@ enum Prev {
     Inline,
 }
 
-fn tag_name(bytes: &[u8]) -> anyhow::Result<&str> {
-    std::str::from_utf8(bytes).context("non-utf8 tag name")
-}
-
-fn raw_text<'a>(bytes: &'a [u8], what: &str) -> anyhow::Result<&'a str> {
-    std::str::from_utf8(bytes).with_context(|| format!("non-utf8 {what}"))
-}
-
 fn attrs_to_string(element: &BytesStart) -> anyhow::Result<String> {
     let mut out = String::new();
     for attr in element.attributes() {
         let attr = attr.context("invalid attribute")?;
         out.push(' ');
-        out.push_str(raw_text(attr.key.as_ref(), "attr name")?);
+        out.push_str(attr.key.as_ref());
         out.push_str("=\"");
-        out.push_str(raw_text(&attr.value, "attr value")?);
+        out.push_str(attr.value.as_ref());
         out.push('"');
     }
     Ok(out)
@@ -743,7 +735,7 @@ impl<'a> XmlFormatter<'a> {
 
     /// 起始标签：块级在“标签后”换行缩进并进栈加深，行内一律内联。
     fn emit_start(&mut self, element: &BytesStart) -> anyhow::Result<()> {
-        let name = tag_name(element.name().as_ref())?.to_string();
+        let name = element.name().as_ref().to_string();
         let inline = XML_INLINE_TAGS.contains(&name.as_str());
         if !inline && self.prev == Prev::Tag {
             self.break_line();
@@ -763,8 +755,8 @@ impl<'a> XmlFormatter<'a> {
 
     /// 空元素：块标签后换行，行内（正文中的自闭合）保持同行。
     fn emit_empty(&mut self, element: &BytesStart) -> anyhow::Result<()> {
-        let qualified = element.name();
-        let name = tag_name(qualified.as_ref())?;
+        let name = element.name();
+        let name = name.as_ref();
         if self.prev == Prev::Tag {
             self.break_line();
         }
@@ -779,8 +771,8 @@ impl<'a> XmlFormatter<'a> {
 
     /// 结束标签：紧随起始标签或正文/行内后直接闭合，否则换行缩进。
     fn emit_end(&mut self, element: &BytesEnd) -> anyhow::Result<()> {
-        let qualified = element.name();
-        let name = tag_name(qualified.as_ref())?;
+        let name = element.name();
+        let name = name.as_ref();
         let opened = self.stack.pop();
         if opened.as_deref() != Some(name) {
             anyhow::bail!("mismatched end tag: {name}");
@@ -801,25 +793,24 @@ impl<'a> XmlFormatter<'a> {
     }
 
     /// 正文：纯空白丢弃（由结构换行替代），其余原样内联（不 trim，不断行）。
-    fn emit_text(&mut self, element: &BytesText) -> anyhow::Result<()> {
-        let raw = raw_text(element.as_ref(), "text")?;
+    fn emit_text(&mut self, element: &BytesText) {
+        let raw: &str = element.as_ref();
         if raw.trim().is_empty() {
-            return Ok(());
+            return;
         }
         self.out.push_str(raw);
         self.prev = Prev::Inline;
         self.just_opened = false;
-        Ok(())
     }
 
     /// 实体引用：原样回填，视为正文延续。
-    fn emit_ref(&mut self, element: &BytesRef) -> anyhow::Result<()> {
+    fn emit_ref(&mut self, element: &BytesRef) {
+        let raw: &str = element.as_ref();
         self.out.push('&');
-        self.out.push_str(raw_text(element, "entity ref")?);
+        self.out.push_str(raw);
         self.out.push(';');
         self.prev = Prev::Inline;
         self.just_opened = false;
-        Ok(())
     }
 
     /// 主循环：读事件、分发、收尾断言（栈空 + 非空输出）。
@@ -835,8 +826,8 @@ impl<'a> XmlFormatter<'a> {
                 Event::Start(element) => self.emit_start(&element)?,
                 Event::Empty(element) => self.emit_empty(&element)?,
                 Event::End(element) => self.emit_end(&element)?,
-                Event::Text(element) => self.emit_text(&element)?,
-                Event::GeneralRef(element) => self.emit_ref(&element)?,
+                Event::Text(element) => self.emit_text(&element),
+                Event::GeneralRef(element) => self.emit_ref(&element),
             }
         }
         if !self.stack.is_empty() {

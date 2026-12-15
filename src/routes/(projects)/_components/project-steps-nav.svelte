@@ -40,7 +40,7 @@
           {#if step.slug === current.slug}
             <Breadcrumb.Page aria-current="page">{step.label()}</Breadcrumb.Page>
           {:else}
-            <Breadcrumb.Link href={resolve(`/${type}/${uuid}/${step.slug}`)}>
+            <Breadcrumb.Link href={resolve(`${type}/${uuid}/${step.slug}`)}>
               {step.label()}
             </Breadcrumb.Link>
           {/if}

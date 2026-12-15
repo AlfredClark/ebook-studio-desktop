@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { EnhancedCommand } from "#libs/commands/cores";
+import { EnhancedCommand, wrapFn } from "#libs/commands/cores";
 import type { AnyResult } from "#libs/commands/types";
 
 type TestError = { kind: "Internal"; message: string };
@@ -22,6 +22,22 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe("wrapFn", () => {
+  it("将原始命令的成功返回值包成 ok 分支", async () => {
+    const raw = async (id: string): Promise<string> => `got:${id}`;
+
+    await expect(wrapFn(raw)("a").result()).resolves.toEqual({ status: "ok", data: "got:a" });
+  });
+
+  it("原始命令 reject 会被归一化到 error 分支", async () => {
+    const raw = async (): Promise<string> => {
+      throw failure;
+    };
+
+    await expect(wrapFn(raw)().result()).resolves.toEqual({ status: "error", error: failure });
+  });
 });
 
 describe("value", () => {

@@ -6,6 +6,6 @@
   import { resolve } from "$app/paths";
 
   onMount(() => {
-    void goto(resolve(`/novel/${page.params.uuid}/metadata`), { replaceState: true });
+    void goto(resolve(`novel/${page.params.uuid}/metadata`), { replace: true });
   });
 </script>

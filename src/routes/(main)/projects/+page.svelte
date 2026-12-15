@@ -276,8 +276,8 @@
             onOpen={(id) => {
               const project = projects.find((item) => item.id === id);
               if (project) {
-                storeProjectEntry("/projects");
-                void goto(resolve(`/${project.type}/${project.id}/metadata`));
+                storeProjectEntry("projects");
+                void goto(resolve(`${project.type}/${project.id}/metadata`));
               }
             }}
           />

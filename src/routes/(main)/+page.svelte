@@ -50,8 +50,8 @@
 
   /** 直达项目入口：落点与项目页一致（元数据步），并记下来源供返回按钮回跳。 */
   function handleOpen(project: ProjectOverviewItem): void {
-    storeProjectEntry("/");
-    void goto(resolve(`/${project.info.type}/${project.info.id}/metadata`));
+    storeProjectEntry("");
+    void goto(resolve(`${project.info.type}/${project.info.id}/metadata`));
   }
 
   /** 新建按钮：按类型开弹窗，类型决定弹窗标题。 */
@@ -71,8 +71,8 @@
     }
     dialogOpen = false;
     toast.success(m.projects_toast_created({ name: result.data.name }));
-    storeProjectEntry("/");
-    void goto(resolve(`/${result.data.type}/${result.data.id}/metadata`));
+    storeProjectEntry("");
+    void goto(resolve(`${result.data.type}/${result.data.id}/metadata`));
   }
 
   onMount(() => {

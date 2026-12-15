@@ -9,21 +9,22 @@ import { m } from "#libs/i18n/paraglide/messages";
 
 /** 导航标签清单，数组顺序即渲染顺序；`as const` 保留路径字面量类型，注册错路由会在编译期报错 */
 export const NAV_TABS = [
-  { path: "/", label: m.nav_home, icon: HouseIcon },
-  { path: "/projects", label: m.nav_projects, icon: FolderKanbanIcon },
-  { path: "/settings", label: m.nav_settings, icon: SettingsIcon },
-  { path: "/about", label: m.nav_about, icon: InfoIcon },
+  { path: "", label: m.nav_home, icon: HouseIcon },
+  { path: "projects", label: m.nav_projects, icon: FolderKanbanIcon },
+  { path: "settings", label: m.nav_settings, icon: SettingsIcon },
+  { path: "about", label: m.nav_about, icon: InfoIcon },
 ] as const;
 
 /** 单个导航标签 */
 export type NavTab = (typeof NAV_TABS)[number];
 
-/** 已登记的页面路径，`resolve()` 需要具体的路由字面量而非 `string` */
+/** 已登记的页面路径（无前导斜杠），`resolve()` 需要具体的路径名字面量而非 `string` */
 export type NavTabPath = NavTab["path"];
 
 /** 按路径匹配标签，未命中返回 `undefined`（子页面等不选中任何标签） */
 export function resolveNavTab(pathname: string): NavTab | undefined {
-  return NAV_TABS.find((tab) => tab.path === pathname);
+  const normalized = pathname.startsWith("/") ? pathname.slice(1) : pathname;
+  return NAV_TABS.find((tab) => tab.path === normalized);
 }
 
 /**

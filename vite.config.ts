@@ -1,4 +1,5 @@
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
+import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
@@ -12,7 +13,12 @@ const host = process.env.TAURI_DEV_HOST;
 export default defineConfig(async () => ({
   plugins: [
     tailwindcss(),
-    await sveltekit(),
+    await sveltekit({
+      // 使用适配器静态并回退到 index.html，将网站置于 SPA 模式
+      adapter: adapter({
+        fallback: "index.html",
+      }),
+    }),
     paraglideVitePlugin({
       project: "./src/libs/i18n/project.inlang",
     }),

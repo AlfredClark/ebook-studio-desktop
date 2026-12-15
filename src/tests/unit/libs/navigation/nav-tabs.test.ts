@@ -5,13 +5,14 @@ describe("导航标签注册表", () => {
   it("首页固定在最前且路径不重复", () => {
     const paths = NAV_TABS.map((tab) => tab.path);
 
-    expect(paths[0]).toBe("/");
+    expect(paths[0]).toBe("");
     expect(new Set(paths).size).toBe(paths.length);
   });
 
   it("按路径命中标签", () => {
     for (const tab of NAV_TABS) {
       expect(resolveNavTab(tab.path)).toBe(tab);
+      expect(resolveNavTab(`/${tab.path}`)).toBe(tab);
     }
   });
 

@@ -39,9 +39,9 @@
   /** 下一步：首个未完成阶段对应的步骤，落点与项目步骤路由一致；全齐去导出。 */
   function nextStep(project: ProjectOverviewItem): {
     label: string;
-    href: `/${ProjectType}/${string}/${"files" | "build" | "package" | "export"}`;
+    href: `${ProjectType}/${string}/${"files" | "build" | "package" | "export"}`;
   } {
-    const prefix: `/${ProjectType}/${string}` = `/${project.info.type}/${project.info.id}`;
+    const prefix: `${ProjectType}/${string}` = `${project.info.type}/${project.info.id}`;
     const stages = project.stages;
     if (!stages.has_source || !stages.has_content) {
       return { label: m.project_step_files(), href: `${prefix}/files` };

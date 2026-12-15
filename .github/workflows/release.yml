@@ -52,7 +52,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.resolve_tag.outputs.tag }}
 
@@ -117,23 +117,23 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.release_tag }}
           fetch-depth: 0
 
       - name: Setup
-        uses: pnpm/setup@v2
+        uses: pnpm/setup@v3
         with:
-          # pnpm 版本唯一来源是 package.json 的 packageManager，不在此重复声明 version
-          runtime: node@26
+          # pnpm 版本唯一来源是 package.json 的 packageManager；Node 版本由 .node-version 自动读取
           cache: true
+          require-lockfile: true
 
       - name: Toolchain
         # toolchain 版本必须与 rust-toolchain.toml 保持一致
         uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
           components: rustfmt, clippy
 
       - name: Cache
@@ -159,7 +159,7 @@ jobs:
         run: pnpm run i18n:compile
 
       - name: Build
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -179,7 +179,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.release_tag }}
           fetch-depth: 0

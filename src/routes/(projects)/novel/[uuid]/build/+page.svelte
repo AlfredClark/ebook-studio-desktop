@@ -620,7 +620,7 @@
       {#if !hasContent}
         <p class="text-sm font-medium">{m.edit_empty_title()}</p>
         <p class="text-sm text-muted-foreground">{m.edit_empty_description()}</p>
-        <Button class="w-full max-w-md" onclick={() => void goto(resolve(`/novel/${uuid}/files`))}>
+        <Button class="w-full max-w-md" onclick={() => void goto(resolve(`novel/${uuid}/files`))}>
           {m.edit_goto_files()}
         </Button>
       {:else}

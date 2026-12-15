@@ -33,8 +33,8 @@ export function isDeepLink(url: string): boolean {
   return url.startsWith(`${DEEP_LINK_SCHEME}://`);
 }
 
-/** 深链映射到应用内路由；未知路径回落 `null`（停留并提示） */
-export function routeForUrl(url: string): "/" | "/about" | "/settings" | null {
+/** 深链映射到应用内路径名（无前导斜杠，供 `resolve()` 使用）；未知路径回落 `null`（停留并提示） */
+export function routeForUrl(url: string): "" | "about" | "settings" | null {
   if (!isDeepLink(url)) {
     return null;
   }
@@ -42,13 +42,13 @@ export function routeForUrl(url: string): "/" | "/about" | "/settings" | null {
   switch (path) {
     case "":
     case "/":
-      return "/";
+      return "";
     case "about":
     case "/about":
-      return "/about";
+      return "about";
     case "settings":
     case "/settings":
-      return "/settings";
+      return "settings";
     default:
       return null;
   }

@@ -23,14 +23,14 @@ Ebook editor desktop application. Create novel and comic projects, edit them ste
 
 ## Tech stack
 
-| Layer    | Choice                                                                                       |
-| -------- | -------------------------------------------------------------------------------------------- |
-| Shell    | Tauri v2 + Rust (`edition 2024`, toolchain `1.99.1`)                                         |
-| UI       | SvelteKit 2 + Svelte 5 (SPA, `adapter-static`), Tailwind CSS v4, shadcn-svelte, Lucide icons |
-| Contract | tauri-specta (`#[tauri::command]` + `#[specta::specta]`, generated `bindings.ts`)            |
-| i18n     | Paraglide (frontend) + rust-i18n (backend, `fallback = "en"`)                                |
-| Quality  | vitest + `cargo test`, ESLint / Prettier / clippy, svelte-check, epubveri EPUB validation    |
-| Package  | pnpm (`packageManager` pinned, Node `>= 24`), `pnpm-lock.yaml` + `Cargo.lock` both committed |
+| Layer    | Choice                                                                                                    |
+| -------- | --------------------------------------------------------------------------------------------------------- |
+| Shell    | Tauri v2 + Rust (`edition 2024`, toolchain `1.100.1`)                                                     |
+| UI       | SvelteKit 3 + Svelte 5 (SPA, `adapter-static`), Tailwind CSS v4, shadcn-svelte, Lucide icons              |
+| Contract | tauri-specta (`#[tauri::command]`, generated `bindings.ts`)                                               |
+| i18n     | Paraglide (frontend) + rust-i18n (backend, `fallback = "en"`)                                             |
+| Quality  | vitest + `cargo test`, ESLint / Prettier / clippy, svelte-check, epubveri EPUB validation                 |
+| Package  | pnpm (`packageManager` pinned to `pnpm@12.29.0`, Node `>= 26`), `pnpm-lock.yaml` + `Cargo.lock` committed |
 
 ## Quickstart
 

@@ -1,3 +1,4 @@
+import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { svelteTesting } from "@testing-library/svelte/vite";
 import { defineConfig } from "vitest/config";
@@ -6,12 +7,18 @@ import pkg from "./package.json" with { type: "json" };
 
 // 单元测试配置：复用 SvelteKit 插件以获得 Svelte 编译能力；路径别名（#assets 等）
 // 由 package.json 的 imports 字段提供、Vite 原生解析，因此这里不需要再抄一份 resolve.alias。
+// Paraglide 3 的消息实现是 Vite 虚拟模块，测试环境需挂同一插件（与 vite.config.ts 同配置）。
 // 用两个 project 隔离环境：纯逻辑跑 node（不加 browser 解析条件，否则 `$app/*`
 // 客户端模块会误判 BROWSER 而崩）；组件测试跑 jsdom + svelteTesting。
 // 测试集中在 src/tests 下按源路径镜像：unit 放纯逻辑，component 放组件（目录已隔离，无需 exclude）。
 // 构建常量与 vite.config.ts 同源（值仍以两个 json 文件为准，此处只做透传）。
 export default defineConfig({
-  plugins: [sveltekit()],
+  plugins: [
+    sveltekit(),
+    paraglideVitePlugin({
+      project: "./src/libs/i18n/project.inlang",
+    }),
+  ],
   define: {
     __APP_TAURI_CONF__: JSON.stringify(tauriConf),
     __APP_PKG__: JSON.stringify(pkg),

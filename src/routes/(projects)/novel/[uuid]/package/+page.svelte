@@ -226,14 +226,14 @@
         <FileTextIcon class="size-10 text-muted-foreground" />
         <p class="text-sm font-medium">{m.edit_empty_title()}</p>
         <p class="text-sm text-muted-foreground">{m.edit_empty_description()}</p>
-        <Button class="w-full max-w-md" onclick={() => void goto(resolve(`/novel/${uuid}/files`))}>
+        <Button class="w-full max-w-md" onclick={() => void goto(resolve(`novel/${uuid}/files`))}>
           {m.edit_goto_files()}
         </Button>
       {:else if !hasBuild}
         <PackageIcon class="size-10 text-muted-foreground" />
         <p class="text-sm font-medium">{m.package_no_build_title()}</p>
         <p class="text-sm text-muted-foreground">{m.package_no_build_description()}</p>
-        <Button class="w-full max-w-md" onclick={() => void goto(resolve(`/novel/${uuid}/build`))}>
+        <Button class="w-full max-w-md" onclick={() => void goto(resolve(`novel/${uuid}/build`))}>
           {m.package_goto_build()}
         </Button>
       {:else}

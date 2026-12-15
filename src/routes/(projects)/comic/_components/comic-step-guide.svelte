@@ -59,7 +59,7 @@
       <FileTextIcon class="size-10 text-muted-foreground" />
       <p class="text-sm font-medium">{m.comic_guide_empty_title()}</p>
       <p class="text-sm text-muted-foreground">{m.comic_guide_empty_description()}</p>
-      <Button class="w-full max-w-md" onclick={() => void goto(resolve(`/comic/${uuid}/files`))}>
+      <Button class="w-full max-w-md" onclick={() => void goto(resolve(`comic/${uuid}/files`))}>
         {m.comic_guide_goto_files()}
       </Button>
     </div>
@@ -78,7 +78,7 @@
       <Button
         variant="outline"
         class="w-full max-w-md"
-        onclick={() => void goto(resolve(`/comic/${uuid}/files`))}
+        onclick={() => void goto(resolve(`comic/${uuid}/files`))}
       >
         {m.comic_guide_goto_files()}
       </Button>

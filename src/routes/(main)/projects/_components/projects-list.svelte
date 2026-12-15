@@ -206,7 +206,7 @@
               variant="ghost"
               size="icon-sm"
               class="shrink-0 {iconHover}"
-              onclick={() => void goto(resolve(`/${project.type}/${project.id}/metadata`))}
+              onclick={() => void goto(resolve(`${project.type}/${project.id}/metadata`))}
               aria-label={m.projects_open()}
             >
               <FolderOpenIcon />

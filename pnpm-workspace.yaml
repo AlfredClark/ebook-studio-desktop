@@ -3,6 +3,9 @@ allowBuilds:
 
 autoInstallPeers: false
 
+minimumReleaseAgeExclude:
+  - "@sveltejs/kit@3.5.3"
+
 overrides:
   # prettier-plugin-tailwindcss 会把 @trivago/prettier-plugin-sort-imports（仅支持 prettier 2.x）列为可选 peer，
   # 安装时自动拉入与 prettier 3 冲突的 @trivago；这里全局重定向到 @ianvs 的实现。

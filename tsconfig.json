@@ -1,7 +1,9 @@
 {
   // 继承 SvelteKit 自动生成的配置；tsconfig.aliases.json 提供 # 别名的 TS 侧镜像
   // （运行时/构建的权威定义在 package.json 的 imports 字段，两者由 check:sync 校验一致）
-  "extends": ["./.svelte-kit/tsconfig.json", "./tsconfig.aliases.json"],
+  "extends": ["$app/tsconfig", "./tsconfig.aliases.json"],
+  // 项目源码与 Vite 配置；Node 侧工具配置由 tsconfig.node.json 负责
+  "include": ["src", "vite.config.ts"],
   // 编译器配置
   "compilerOptions": {
     // 允许在项目中引入并编译原生 JavaScript 文件

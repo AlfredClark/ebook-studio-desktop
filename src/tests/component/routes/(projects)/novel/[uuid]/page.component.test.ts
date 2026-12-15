@@ -22,6 +22,6 @@ describe("裸项目路由", () => {
   it("挂载即重定向到元数据步骤", () => {
     render(NovelProjectPage);
 
-    expect(gotoMock).toHaveBeenCalledWith("/novel/abc-uuid/metadata", { replaceState: true });
+    expect(gotoMock).toHaveBeenCalledWith("/novel/abc-uuid/metadata", { replace: true });
   });
 });

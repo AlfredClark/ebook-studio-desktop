@@ -9,7 +9,6 @@ use crate::features::novel_export::{
 
 /// 查询导出状态：各产物有无一次查全，前端据此渲染表单与禁用态。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn get_novel_export_status(app: tauri::AppHandle, id: String) -> CommandResult<ExportStatus> {
     Ok(novel_export::export_status(&app, &id)?)
@@ -17,7 +16,6 @@ pub fn get_novel_export_status(app: tauri::AppHandle, id: String) -> CommandResu
 
 /// 预览标题格式：按卷章取首个标题渲染一行供下拉后方展示，失败时前端隐藏预览。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn preview_novel_txt_title(
     app: tauri::AppHandle,
@@ -34,7 +32,6 @@ pub fn preview_novel_txt_title(
 
 /// 导出小说：改名拷贝 EPUB / 封面、`content.json` 转 TXT，落到自选目录的 `<命名>/` 下。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn export_novel_content(
     app: tauri::AppHandle,

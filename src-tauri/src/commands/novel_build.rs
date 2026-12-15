@@ -9,7 +9,6 @@ use crate::features::novel_export::BuildTitleOptions;
 
 /// 构建小说：清空构建目录后全量重生成，返回文件树。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn build_novel_content(
     app: tauri::AppHandle,
@@ -22,7 +21,6 @@ pub fn build_novel_content(
 /// 清空构建产物：删除 `build/` 与打包目录 `dist/`，前端回到构建引导，
 /// 下游打包与导出页回到空态；目录不存在视为成功。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn clear_novel_build_content(app: tauri::AppHandle, id: String) -> CommandResult<()> {
     novel_build::clear_build(&app, &id)?;
@@ -31,7 +29,6 @@ pub fn clear_novel_build_content(app: tauri::AppHandle, id: String) -> CommandRe
 
 /// 读取构建树：未构建回 `None`，前端展示空态引导构建。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn get_novel_build_tree(
     app: tauri::AppHandle,
@@ -42,7 +39,6 @@ pub fn get_novel_build_tree(
 
 /// 读取构建文件：二进制回 `content: None`，固定文件标记不可编辑。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn get_novel_build_file(
     app: tauri::AppHandle,
@@ -54,7 +50,6 @@ pub fn get_novel_build_file(
 
 /// 查询构建图片信息：绝对路径供前端转 `asset:`，大小供标题栏展示；非图片或缺失直接报错。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn get_novel_build_image_path(
     app: tauri::AppHandle,
@@ -66,7 +61,6 @@ pub fn get_novel_build_image_path(
 
 /// 保存构建文件：固定文件与二进制拒绝写入。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn update_novel_build_file(
     app: tauri::AppHandle,
@@ -79,7 +73,6 @@ pub fn update_novel_build_file(
 
 /// 格式化编辑器文本：纯内存返回格式化文本，不读盘不落盘；路径仅作可格式化校验。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn format_novel_build_text(
     app: tauri::AppHandle,
@@ -92,7 +85,6 @@ pub fn format_novel_build_text(
 
 /// 批量格式化构建文件：逐个落盘，单个失败不中断。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn format_all_novel_build_files(
     app: tauri::AppHandle,
@@ -103,7 +95,6 @@ pub fn format_all_novel_build_files(
 
 /// 打开构建目录：调系统文件管理器定位 `build/`，不存在直接报错。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn open_novel_build_dir(app: tauri::AppHandle, id: String) -> CommandResult<()> {
     Ok(novel_build::open_build_dir(&app, &id)?)
@@ -111,7 +102,6 @@ pub fn open_novel_build_dir(app: tauri::AppHandle, id: String) -> CommandResult<
 
 /// 打开构建文件所在目录：路径经既有校验防穿越，顶层文件的所在目录即构建根。
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn open_novel_build_file_dir(
     app: tauri::AppHandle,

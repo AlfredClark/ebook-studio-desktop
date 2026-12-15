@@ -25,13 +25,13 @@ describe("isDeepLink", () => {
 });
 
 describe("routeForUrl", () => {
-  it("映射已知路径到应用内路由", () => {
-    expect(routeForUrl("ebook-studio://settings")).toBe("/settings");
-    expect(routeForUrl("ebook-studio:///settings")).toBe("/settings");
-    expect(routeForUrl("ebook-studio://about")).toBe("/about");
-    expect(routeForUrl("ebook-studio://about?tab=1")).toBe("/about");
-    expect(routeForUrl("ebook-studio://")).toBe("/");
-    expect(routeForUrl("ebook-studio:///")).toBe("/");
+  it("映射已知路径到应用内路径名", () => {
+    expect(routeForUrl("ebook-studio://settings")).toBe("settings");
+    expect(routeForUrl("ebook-studio:///settings")).toBe("settings");
+    expect(routeForUrl("ebook-studio://about")).toBe("about");
+    expect(routeForUrl("ebook-studio://about?tab=1")).toBe("about");
+    expect(routeForUrl("ebook-studio://")).toBe("");
+    expect(routeForUrl("ebook-studio:///")).toBe("");
   });
 
   it("未知路径与非本协议回落空", () => {

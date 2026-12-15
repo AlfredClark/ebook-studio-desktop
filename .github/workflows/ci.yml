@@ -28,7 +28,7 @@ jobs:
       backend: ${{ steps.filter.outputs.backend }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Filter
         id: filter
@@ -44,7 +44,6 @@ jobs:
               - 'pnpm-workspace.yaml'
               - 'vite.config.ts'
               - 'vitest.config.ts'
-              - 'svelte.config.ts'
               - 'tsconfig.json'
               - 'tsconfig.node.json'
               - 'tsconfig.aliases.json'
@@ -53,6 +52,7 @@ jobs:
               - 'scripts/**'
               - '.prettierrc'
               - '.prettierignore'
+              - '.node-version'
               - '.github/workflows/ci.yml'
             backend:
               - 'src-tauri/**'
@@ -63,6 +63,7 @@ jobs:
               - 'src/libs/commands/bindings.ts'
               - 'deny.toml'
               - 'scripts/**'
+              - '.node-version'
               - '.github/workflows/ci.yml'
               - '.github/workflows/release.yml'
 
@@ -75,14 +76,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup
-        uses: pnpm/setup@v2
+        uses: pnpm/setup@v3
         with:
-          # pnpm 版本唯一来源是 package.json 的 packageManager，不在此重复声明 version
-          runtime: node@26
+          # pnpm 版本唯一来源是 package.json 的 packageManager；Node 版本由 .node-version 自动读取
           cache: true
+          require-lockfile: true
 
       - name: I18n
         run: pnpm run i18n:compile
@@ -108,7 +109,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Dependencies
         run: |
@@ -128,7 +129,7 @@ jobs:
         # toolchain 版本必须与 rust-toolchain.toml 保持一致
         uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
           components: rustfmt, clippy
 
       - name: Cache

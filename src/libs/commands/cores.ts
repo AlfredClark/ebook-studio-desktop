@@ -1,6 +1,8 @@
 import { error as logError } from "@tauri-apps/plugin-log";
 import type { AnyFn, AnyResult, CommandFailure, FnResult, OkData, WrappedFn } from "./types";
 
+type RawFn<F extends AnyFn> = (...args: Parameters<F>) => Promise<unknown>;
+
 /** 命令调用的链式封装：取值、分支、副作用三条路都收敛到同一个结算结果上。 */
 ///
 /// 回调内只做幂等赋值 / toast 且保证不抛错：`success` / `failed` 回调抛错只上报不扩散，
@@ -79,8 +81,14 @@ export class EnhancedCommand<R extends AnyResult> implements PromiseLike<R> {
 
 /** 把 bindings 里的原始命令包成 EnhancedCommand */
 export function wrapFn<F extends AnyFn>(fn: F): WrappedFn<F> {
-  return ((...args: Parameters<F>) =>
-    new EnhancedCommand(fn(...args) as Promise<FnResult<F>>)) as WrappedFn<F>;
+  return ((...args: Parameters<F>) => {
+    const raw = fn as RawFn<F>;
+    // bindings 现在成功时直接返回数据、失败时 reject；成功包成 ok 分支，reject 交给 EnhancedCommand 归一化
+    const invocation = Promise.resolve(raw(...args)).then(
+      (data) => ({ status: "ok", data }) as FnResult<F>,
+    );
+    return new EnhancedCommand(invocation);
+  }) as WrappedFn<F>;
 }
 
 /** 统一的失败上报：Tauri 内写入日志文件，其它环境（如单元测试）退回控制台，且永不抛错 */
