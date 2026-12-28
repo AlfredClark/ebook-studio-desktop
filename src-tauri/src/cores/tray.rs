@@ -83,7 +83,7 @@ fn on_menu_event(app: &AppHandle, event: tauri::menu::MenuEvent) {
 }
 
 /// 托盘图标事件：仅双击切换显隐；单击故意无操作，避免与双击判定打架；
-/// 右键菜单为平台默认行为，不另行处理（Linux `AppIndicator` 下双击可能不可靠，以菜单为准）
+/// 右键菜单为平台默认行为，不另行处理（Linux `ksni` 不产生双击事件，以菜单为准）
 /// 回调签名由 `TrayIconBuilder` 固定，`event` 按值传递无法避免
 #[allow(clippy::needless_pass_by_value)]
 #[cfg(not(any(target_os = "android", target_os = "ios")))]

@@ -21,7 +21,8 @@ workspace = true
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = ["protocol-asset", "tray-icon", "image-png"] }
+# `linux-ksni`：Linux 托盘走 StatusNotifierItem（ksni），避免 libayatana-appindicator 运行时告警
+tauri = { version = "2", features = ["protocol-asset", "tray-icon", "linux-ksni", "image-png"] }
 tauri-plugin-opener = "2"
 tauri-plugin-store = "2"
 tauri-plugin-log = "2"
