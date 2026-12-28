@@ -120,8 +120,8 @@ pub fn export_progress_status(id: &str) -> ComicExportState {
         .lock()
         .ok()
         .and_then(|jobs| jobs.get(id).copied())
-        .map_or_else(
-            || ComicExportState {
+        .map_or(
+            ComicExportState {
                 running: false,
                 done_units: 0,
                 total_units: 0,

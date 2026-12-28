@@ -220,8 +220,8 @@ pub fn convert_status(id: &str) -> ComicConvertStatus {
         .lock()
         .ok()
         .and_then(|jobs| jobs.get(id).copied())
-        .map_or_else(
-            || ComicConvertStatus {
+        .map_or(
+            ComicConvertStatus {
                 running: false,
                 done_files: 0,
                 total_files: 0,
@@ -348,8 +348,8 @@ pub fn compress_status(id: &str) -> ComicCompressStatus {
         .lock()
         .ok()
         .and_then(|jobs| jobs.get(id).copied())
-        .map_or_else(
-            || ComicCompressStatus {
+        .map_or(
+            ComicCompressStatus {
                 running: false,
                 done_files: 0,
                 total_files: 0,
@@ -1654,8 +1654,8 @@ pub fn resize_status(id: &str) -> ComicResizeStatus {
         .lock()
         .ok()
         .and_then(|jobs| jobs.get(id).copied())
-        .map_or_else(
-            || ComicResizeStatus {
+        .map_or(
+            ComicResizeStatus {
                 running: false,
                 done_files: 0,
                 total_files: 0,

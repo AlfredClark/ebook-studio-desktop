@@ -25,12 +25,12 @@
 
 | 分层   | 选型                                                                                               |
 | ------ | -------------------------------------------------------------------------------------------------- |
-| 外壳   | Tauri v2 + Rust（`edition 2024`，工具链 `1.100.1`）                                                |
+| 外壳   | Tauri v2 + Rust（`edition 2024`，工具链 `1.101.0`）                                                |
 | 界面   | SvelteKit 3 + Svelte 5（SPA，`adapter-static`）、Tailwind CSS v4、shadcn-svelte、Lucide 图标       |
 | 契约   | tauri-specta（`#[tauri::command]`，生成物 `bindings.ts`）                                          |
 | 国际化 | Paraglide（前端）+ rust-i18n（后端，`fallback = "en"`）                                            |
 | 质量   | vitest + `cargo test`、ESLint / Prettier / clippy、svelte-check、epubveri EPUB 校验                |
-| 包管理 | pnpm（`packageManager` 锁定 `pnpm@12.29.0`，Node `>= 26`），`pnpm-lock.yaml` + `Cargo.lock` 均提交 |
+| 包管理 | pnpm（`packageManager` 锁定 `pnpm@12.31.0`，Node `>= 26`），`pnpm-lock.yaml` + `Cargo.lock` 均提交 |
 
 ## 快速开始
 

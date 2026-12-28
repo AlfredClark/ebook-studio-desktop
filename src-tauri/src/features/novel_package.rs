@@ -109,8 +109,8 @@ pub fn packaging_status(id: &str) -> PackagingStatus {
         .lock()
         .ok()
         .and_then(|jobs| jobs.get(id).copied())
-        .map_or_else(
-            || PackagingStatus {
+        .map_or(
+            PackagingStatus {
                 running: false,
                 stage: None,
                 done_files: 0,
