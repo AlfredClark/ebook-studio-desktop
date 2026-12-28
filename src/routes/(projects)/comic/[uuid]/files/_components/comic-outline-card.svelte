@@ -130,8 +130,10 @@
                         type="button"
                         aria-current={selectedPath === page.path ? "true" : undefined}
                         onclick={() => onSelect(page.path)}
-                        class="flex items-baseline justify-between gap-2 rounded-sm px-1 py-0.5 text-left text-sm hover:bg-accent"
-                        class:bg-accent={selectedPath === page.path}
+                        class={[
+                          "flex items-baseline justify-between gap-2 rounded-sm px-1 py-0.5 text-left text-sm hover:bg-accent",
+                          selectedPath === page.path && "bg-accent",
+                        ]}
                       >
                         <span class="min-w-0 flex-1 truncate break-words text-muted-foreground">
                           {pageFileName(page.path)}
@@ -151,9 +153,9 @@
     {:else if flatGrouped}
       <Accordion.Root type="single" class="w-full">
         {#each flatGroups as group, g (g)}
-          {@const start = g * PAGE_GROUP_SIZE + 1}
-          {@const end = start + group.length - 1}
-          {@const range = formatPaddedPageRange(start, end, outline.page_count)}
+          {const start = $derived(g * PAGE_GROUP_SIZE + 1)}
+          {const end = $derived(start + group.length - 1)}
+          {const range = $derived(formatPaddedPageRange(start, end, outline.page_count))}
           <Accordion.Item
             value={`pages-${g}`}
             class="[&>[data-heading-level]]:sticky [&>[data-heading-level]]:top-0 [&>[data-heading-level]]:z-10 [&>[data-heading-level]]:bg-background"
@@ -173,8 +175,10 @@
                     type="button"
                     aria-current={selectedPath === page.path ? "true" : undefined}
                     onclick={() => onSelect(page.path)}
-                    class="flex items-baseline justify-between gap-2 rounded-sm px-1 py-0.5 text-left text-sm hover:bg-accent"
-                    class:bg-accent={selectedPath === page.path}
+                    class={[
+                      "flex items-baseline justify-between gap-2 rounded-sm px-1 py-0.5 text-left text-sm hover:bg-accent",
+                      selectedPath === page.path && "bg-accent",
+                    ]}
                   >
                     <span class="min-w-0 flex-1 truncate break-words text-muted-foreground">
                       {pageFileName(page.path)}
@@ -199,8 +203,10 @@
                 type="button"
                 aria-current={selectedPath === page.path ? "true" : undefined}
                 onclick={() => onSelect(page.path)}
-                class="flex items-baseline justify-between gap-2 rounded-sm px-1 py-0.5 text-left text-sm hover:bg-accent"
-                class:bg-accent={selectedPath === page.path}
+                class={[
+                  "flex items-baseline justify-between gap-2 rounded-sm px-1 py-0.5 text-left text-sm hover:bg-accent",
+                  selectedPath === page.path && "bg-accent",
+                ]}
               >
                 <span class="min-w-0 flex-1 truncate break-words text-muted-foreground">
                   {pageFileName(page.path)}

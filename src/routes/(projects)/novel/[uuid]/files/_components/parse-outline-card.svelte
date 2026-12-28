@@ -143,9 +143,9 @@
     {:else if flatGrouped}
       <Accordion.Root type="single" class="w-full">
         {#each flatGroups as group, g (g)}
-          {@const start = g * FLAT_GROUP_SIZE + 1}
-          {@const end = start + group.length - 1}
-          {@const range = formatPaddedChapterRange(start, end, outline.chapter_count)}
+          {const start = $derived(g * FLAT_GROUP_SIZE + 1)}
+          {const end = $derived(start + group.length - 1)}
+          {const range = $derived(formatPaddedChapterRange(start, end, outline.chapter_count))}
           <Accordion.Item
             value={`chapters-${g}`}
             class="[&>[data-heading-level]]:sticky [&>[data-heading-level]]:top-0 [&>[data-heading-level]]:z-10 [&>[data-heading-level]]:bg-background"

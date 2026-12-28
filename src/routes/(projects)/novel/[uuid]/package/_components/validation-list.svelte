@@ -56,8 +56,8 @@
 
 <ul class="flex flex-col divide-y divide-border">
   {#each messages as message, index (index)}
-    {@const tone = toneOf(message.severity)}
-    {@const location = locationOf(message)}
+    {const tone = $derived(toneOf(message.severity))}
+    {const location = $derived(locationOf(message))}
     <li class="flex items-start gap-2 py-2">
       {#if tone === "error"}
         <CircleXIcon class="mt-0.5 size-4 shrink-0 text-destructive" />

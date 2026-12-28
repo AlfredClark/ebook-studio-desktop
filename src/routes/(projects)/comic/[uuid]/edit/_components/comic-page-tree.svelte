@@ -16,6 +16,7 @@
   import { findPage, type WorkingVolume } from "./comic-order";
   import { validateVolumeTitle, type VolumeTitleError } from "./comic-order";
   import { tick } from "svelte";
+  import { fromAction } from "svelte/attachments";
   import { formatBytes, pageFileName } from "../../files/_components/comic-files";
 
   /** 折叠话悬停展开延迟：给用户把页拖进去的机会，太短易误触。 */
@@ -240,9 +241,9 @@
 </script>
 
 {#snippet pageRow(index: number, total: number, path: string)}
-  {@const active = selectedPath === path}
-  {@const size = sizes.get(path)}
-  {@const serial = String(index + 1).padStart(String(total).length, "0")}
+  {const active = $derived(selectedPath === path)}
+  {const size = $derived(sizes.get(path))}
+  {const serial = $derived(String(index + 1).padStart(String(total).length, "0"))}
   <button
     type="button"
     data-page-row
@@ -266,9 +267,9 @@
 {/snippet}
 
 {#snippet volumeSection(volume: number, title: string | null, pages: string[])}
-  {@const open = isOpen(volume)}
-  {@const editing = editingVolume === volume}
-  {@const hinted = appendHinted(volume)}
+  {const open = $derived(isOpen(volume))}
+  {const editing = $derived(editingVolume === volume)}
+  {const hinted = $derived(appendHinted(volume))}
   <section
     data-volume-section
     data-id={volumes[volume]?.id}
@@ -372,7 +373,11 @@
         role="group"
         aria-label={title ?? m.comic_untitled_episode()}
         data-volume-list={volumes[volume]?.id}
-        use:pageList={{ onDragStart: handleDragStart, onDropEnd: handleDropEnd, disabled: locked }}
+        {@attach fromAction(pageList, () => ({
+          onDragStart: handleDragStart,
+          onDropEnd: handleDropEnd,
+          disabled: locked,
+        }))}
         class={cn(
           "flex flex-col gap-0.5 px-3 pb-1",
           hinted && "rounded-md bg-accent/60 ring-1 ring-primary/60 ring-inset",
@@ -401,7 +406,11 @@
   {#if grouped}
     <div
       class="flex w-full flex-col"
-      use:volumeList={{ onDragStart: handleDragStart, onDropEnd: handleDropEnd, disabled: locked }}
+      {@attach fromAction(volumeList, () => ({
+        onDragStart: handleDragStart,
+        onDropEnd: handleDropEnd,
+        disabled: locked,
+      }))}
     >
       {#each volumes as entry, i (entry.id)}
         {@render volumeSection(i, entry.title, entry.pages)}
@@ -412,7 +421,11 @@
       role="group"
       aria-label={volumes[0]?.title ?? m.comic_untitled_episode()}
       data-volume-list={volumes[0]?.id}
-      use:pageList={{ onDragStart: handleDragStart, onDropEnd: handleDropEnd, disabled: locked }}
+      {@attach fromAction(pageList, () => ({
+        onDragStart: handleDragStart,
+        onDropEnd: handleDropEnd,
+        disabled: locked,
+      }))}
       class="flex flex-col gap-0.5 px-3"
     >
       {#each volumes[0]?.pages ?? [] as path, index (path)}

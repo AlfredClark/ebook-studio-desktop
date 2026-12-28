@@ -44,7 +44,7 @@
 
 {#snippet chapterButtons(volume: number, entries: { chapter: ChapterOutline; index: number }[])}
   {#each entries as entry (entry.index)}
-    {@const active = isSelected(volume, entry.index)}
+    {const active = $derived(isSelected(volume, entry.index))}
     <button
       type="button"
       aria-current={active || undefined}
@@ -66,7 +66,7 @@
   {#if grouped}
     <Accordion.Root type="single" class="w-full">
       {#each outline.volumes as volume, i (i)}
-        {@const entries = visibleEntries(i)}
+        {const entries = $derived(visibleEntries(i))}
         {#if entries.length > 0}
           <!-- 卷头吸顶：sticky 只能在父盒子内位移，按钮的父级 Header 恰与按钮等高会锁死，
                故直接让 Header 吸顶；滚动容器自身无内边距，标题通栏贴顶，文字缩进由 px-3 补回 -->
@@ -90,7 +90,7 @@
       {/each}
     </Accordion.Root>
   {:else}
-    {@const flatEntries = visibleEntries(0)}
+    {const flatEntries = $derived(visibleEntries(0))}
     {#if flatEntries.length > 0}
       <!-- 纯章节单卷：无卷头，直接平铺章节按钮 -->
       <div class="flex flex-col gap-0.5 px-3">

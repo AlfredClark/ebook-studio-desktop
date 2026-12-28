@@ -32,7 +32,7 @@
 </script>
 
 {#if node.children != null}
-  {@const isOpen = expanded.has(node.path)}
+  {const isOpen = $derived(expanded.has(node.path))}
   <Collapsible.Root open={isOpen} onOpenChange={(open) => onToggle(node.path, open)}>
     <Collapsible.Trigger>
       {#snippet child({ props })}
@@ -54,7 +54,7 @@
     </Collapsible.Content>
   </Collapsible.Root>
 {:else}
-  {@const active = selected === node.path}
+  {const active = $derived(selected === node.path)}
   <Button
     variant="ghost"
     size="sm"

@@ -72,8 +72,8 @@
 
 <ul class="grid min-w-0 grid-cols-1 gap-2 md:grid-cols-2">
   {#each projects as project (project.info.id)}
-    {@const cover = coverUrl(project)}
-    {@const next = nextStep(project)}
+    {const cover = $derived(coverUrl(project))}
+    {const next = $derived(nextStep(project))}
     <li class="flex min-w-0 flex-col rounded-lg hover:bg-muted">
       <button
         type="button"

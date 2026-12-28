@@ -283,7 +283,7 @@
     {:else if kind === "cleanup"}
       <div class="flex flex-col gap-3" role="group" aria-label={m.edit_filter_kind_cleanup()}>
         {#each cleanupGroups as group (group.header)}
-          {@const values = group.leaves.map((leaf) => leaf.value)}
+          {const values = $derived(group.leaves.map((leaf) => leaf.value))}
           <div class="flex flex-col gap-1.5">
             <label class="flex cursor-pointer items-center gap-2 text-sm font-medium">
               <Checkbox
@@ -310,7 +310,7 @@
     {:else if kind === "punct"}
       <div class="flex flex-col gap-3" role="group" aria-label={m.edit_filter_kind_punct()}>
         {#each punctGroups as group (group.header)}
-          {@const values = group.leaves.map((leaf) => leaf.value)}
+          {const values = $derived(group.leaves.map((leaf) => leaf.value))}
           <div class="flex flex-col gap-1.5">
             <label class="flex cursor-pointer items-center gap-2 text-sm font-medium">
               <Checkbox
@@ -361,7 +361,7 @@
       </div>
       <div class="flex flex-col gap-3" role="group" aria-label={m.edit_filter_kind_pairs()}>
         {#each pairGroups as group (group.header)}
-          {@const values = group.leaves.map((leaf) => leaf.value)}
+          {const values = $derived(group.leaves.map((leaf) => leaf.value))}
           <div class="flex flex-col gap-1.5">
             <label class="flex cursor-pointer items-center gap-2 text-sm font-medium">
               <Checkbox

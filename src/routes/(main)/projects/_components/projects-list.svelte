@@ -138,9 +138,9 @@
       class="flex flex-col gap-1 p-1"
     >
       {#each projects as project (project.id)}
-        {@const active = project.id === activeId}
-        {@const checked = checkedIds.includes(project.id)}
-        {@const editing = project.id === editingId}
+        {const active = $derived(project.id === activeId)}
+        {const checked = $derived(checkedIds.includes(project.id))}
+        {const editing = $derived(project.id === editingId)}
         <div
           role="option"
           aria-selected={active}

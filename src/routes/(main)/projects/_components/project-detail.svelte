@@ -82,7 +82,7 @@
 
 <div class="flex h-full min-h-0 flex-col gap-4 overflow-auto p-6">
   {#if project}
-    {@const meta = overview?.metadata}
+    {const meta = $derived(overview?.metadata)}
     <div class="flex min-w-0 items-center gap-2">
       <h2 class="min-w-0 flex-1 truncate text-lg font-medium">{meta?.title || project.name}</h2>
       <Button
